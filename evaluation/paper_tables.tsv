@@ -1,0 +1,44 @@
+Heading recovery
+Tracker	Estimate	Episodes	MAE_deg	Repairs	Harms	Harm_%	Net
+AB3DMOT	Incoming	0/23	72.82	0/299	0/479	0.0	0
+AB3DMOT	Calibrated velocity	1/23	63.37	69/299	17/479	3.5	52
+AB3DMOT	LoGRef	18/23	19.81	281/299	39/479	8.1	242
+SimpleTrack	Incoming	0/23	73.83	0/299	0/467	0.0	0
+SimpleTrack	Calibrated velocity	1/23	65.72	68/299	24/467	5.1	44
+SimpleTrack	LoGRef	18/23	20.22	279/299	40/467	8.6	239
+RobMOT	Incoming	0/16	75.29	0/212	0/332	0.0	0
+RobMOT	Calibrated velocity	1/16	66.80	32/212	1/332	0.3	31
+RobMOT	LoGRef	13/16	16.75	200/212	26/332	7.8	174
+
+Fixed-pair geometry
+Tracker	Arm	Pairs	Yaw_MAE_deg	Cab_%	Length_MAE_m	Mean_3D_IoU	Center_error_m
+AB3DMOT	Incoming	778	72.82	61.57	1.073	0.5400	0.827
+AB3DMOT	Heading only	778	19.81	92.67	1.073	0.5936	0.827
+AB3DMOT	Length only	778	72.82	61.57	0.781	0.5470	0.827
+AB3DMOT	Joint	778	19.81	92.67	0.781	0.6060	0.827
+SimpleTrack	Incoming	766	73.83	60.97	1.057	0.5433	0.804
+SimpleTrack	Heading only	766	20.22	92.17	1.057	0.5991	0.804
+SimpleTrack	Length only	766	73.83	60.97	0.763	0.5504	0.804
+SimpleTrack	Joint	766	20.22	92.17	0.763	0.6115	0.804
+
+Length and tolerance crossings
+Tracker	Rule	MAE_m	Short_repaired / initially_short	Harmed / initially_in_tolerance
+AB3DMOT	Incoming	1.073	0/284	0/450
+AB3DMOT	Median	0.901	83/284	1/450
+AB3DMOT	Upper quantile	0.843	118/284	2/450
+AB3DMOT	LoGRef	0.781	172/284	4/450
+AB3DMOT	Fleet or tree	0.597	239/284	34/450
+SimpleTrack	Incoming	1.057	0/279	0/451
+SimpleTrack	Median	0.877	87/279	0/451
+SimpleTrack	Upper quantile	0.821	120/279	0/451
+SimpleTrack	LoGRef	0.763	163/279	3/451
+SimpleTrack	Fleet or tree	0.578	235/279	34/451
+
+Paired recording bootstrap
+Tracker	Rule	Gain_over_median_m	Lower95_m	Upper95_m
+AB3DMOT	Upper quantile	0.058	0.035	0.070
+AB3DMOT	LoGRef	0.120	0.070	0.172
+AB3DMOT	Fleet or tree	0.304	0.068	0.517
+SimpleTrack	Upper quantile	0.056	0.033	0.068
+SimpleTrack	LoGRef	0.114	0.068	0.153
+SimpleTrack	Fleet or tree	0.299	0.052	0.504

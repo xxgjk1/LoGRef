@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software when using LoGRef."
+title: "LoGRef: Longitudinal Box Refinement for Partially Visible Mine Trucks"
+type: software
+authors:
+  - family-names: Feng
+    given-names: Yangyue
+  - family-names: Ke
+    given-names: Fuyang
+keywords:
+  - LiDAR
+  - 3D tracking
+  - box refinement
+  - mining vehicles

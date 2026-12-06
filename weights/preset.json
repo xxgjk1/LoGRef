@@ -1,0 +1,25 @@
+{
+  "heading_fold": "UR_0",
+  "axis_scale": 1.0,
+  "flip_threshold": 0.5,
+  "length_policy": "moderate",
+  "length_option": [
+    [
+      0.08,
+      0.6
+    ],
+    [
+      "either",
+      0.3,
+      0.8
+    ]
+  ],
+  "sha256": {
+    "heading_UR_0.joblib": "f0418eaeeecff378f949c525bbb7d6c0682183026492d44f5e4d67973375dd80",
+    "veto_UR_0.joblib": "e77eeb3414c154ba65fe1198312dfaac8d46d602119b17f5822ffc076010ae2c"
+  },
+  "source_sha256": {
+    "UR_0.joblib": "cf3c55bd12d069b1dda68a69ed6a7e06f914ea220e30af3ca7b0e908bf1115f1",
+    "UR_0_veto.joblib": "a4fdf345ca30f240910dcd3ecb0a8380d2afb41987e4302a0db46ab902ff0c54"
+  }
+}
