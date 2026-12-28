@@ -8,6 +8,12 @@ Paper: *LoGRef: Longitudinal Box Refinement for Partially Visible Mine Trucks*, 
 
 [English manuscript](paper/LoGRef-en.pdf) · [Chinese manuscript](paper/LoGRef-zh.pdf) · [LaTeX source and figure assets](paper/LoGRef-LaTeX.zip)
 
+## What the two replays measure
+
+On URScenes mini, LoGRef reduced mean horizontal distance to the corresponding cab and bed ends by 65.2% on AB3DMOT and 65.6% on SimpleTrack. Both trackers use the same recordings. The evaluated class is Wide_body_vehicle (annotation vehicle.construction, detector construction_vehicle). The separately listed Mine_truck category is excluded. For initially short boxes, extending the box along the refined axis saved another 20 cm per end on average. [Paired data and scripts](evaluation/derived/LoGRef-data.zip) cover endpoint geometry, upstream stages, calibration by fold, tracking metrics and processing time. Adding return spans to box history recovered 51 and 42 additional short boxes with three additional tolerance violations per tracker, under the same calibration budget.
+
+On AutoMine Mine-00, we held length fixed and checked **heading against travel**. In the eight newly scored scenes, 530 and 513 of 7,814 truck observations matched, with usable travel directions for 485 and 468. No eligible persistent input reversal occurred in this subset. The heading branch introduced seven net additional disagreements with travel on each tracker. Previously aligned inputs acquired one new run of disagreement per tracker in scene 03, lasting five and three observations, respectively. [Protocol, coverage and Table S6](evaluation/derived/) distinguish these scenes from the two previously scored ones.
+
 ## Run a short sequence
 
 From the repository root, using Python 3.10:
