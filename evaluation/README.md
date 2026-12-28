@@ -2,6 +2,8 @@
 
 This directory reproduces the paper’s heading-recovery, fixed-pair geometry and length-tolerance tables from held-recording outputs on URScenes mini. The two CSVs contain one row per scored tracker-to-annotation pair. The evaluator identifies reversal episodes from the input sequence and computes 3D intersection and union from relative box geometry. The distributed data contain neither episode labels nor IoU scores.
 
+The [data supplement](derived/) provides geometry, timing and AutoMine coverage. The commands below evaluate URScenes mini. For AutoMine Table S6, run `python3 derived/table_s6.py` from this directory. This checks the archived aggregates against their per-scene counts. The AutoMine run kept lengths fixed and used travel direction inferred from annotated centers. The joint geometry claims use URScenes mini.
+
 ## Run
 
 From this directory, run with Python 3.9 or later. The primary evaluation uses the standard library and runs offline.
@@ -31,6 +33,10 @@ python3 evaluate.py --intervals --check
 The heading table also includes RobMOT. LoGRef recovers 13/16 complete episodes on its 544 fixed pairs, compared with 1/16 for the velocity control.
 
 During release verification, every reconstructed interval and its velocity and LoGRef recovery decisions agreed with the original episode ledger on all three trackers. A separate calculation in the original world coordinates checked all 6,176 individual IoUs across the four arms. The largest absolute difference from this evaluator was below 0.00000000003.
+
+## Reading the length comparison
+
+URScenes mini distinguishes Wide_body_vehicle from Mine_truck. This study evaluates the former, labelled vehicle.construction in the converted data. The fleet median or tree comparator selected its settings on inner splits of RobMOT training recordings. LoGRef selected its length update on the six other validation recordings of the public trackers. Both excluded the held recording. To assess the contribution of point spans use the matched ablation in Table 5 with the same history grid, recordings and harm budget. The data supplement includes the original selected settings and counts.
 
 ## Scoring protocol
 
